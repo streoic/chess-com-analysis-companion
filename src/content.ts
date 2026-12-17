@@ -287,7 +287,7 @@ async function loadSettings() {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   for (const [key, change] of Object.entries(changes)) {
-    if (key in settings) (settings as Record<string, unknown>)[key] = change.newValue;
+    if (key in settings) (settings as unknown as Record<string, unknown>)[key] = change.newValue;
   }
   if (changes.enabled || changes.showArrows || changes.elo || changes.depth) {
     lastStateKey = '';
