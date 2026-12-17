@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; }
+body { width: 240px; margin: 12px; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+label { display: block; margin: 10px 0; }
+.check { display: flex; gap: 8px; align-items: center; }
+.row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+input[type="range"], input[type="number"] { width: 100%; box-sizing: border-box; }
+input[type="number"] { padding: 4px 6px; }
+#status { margin: 14px 0 0; font-size: 12px; opacity: 0.75; }

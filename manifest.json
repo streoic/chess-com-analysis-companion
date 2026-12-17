@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Chess.com Analysis Companion",
+  "version": "0.1.0",
+  "description": "Local Stockfish recommendations drawn as arrows on the existing Chess.com analysis board.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "offscreen", "activeTab"],
+  "host_permissions": ["https://www.chess.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Analysis Companion"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["bridge-main.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

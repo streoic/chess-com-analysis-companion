@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis Companion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <label class="check">
+    <input type="checkbox" id="enabled">
+    Enable engine
+  </label>
+  <label>
+    <span class="row"><span>Elo</span><span id="eloValue">1500</span></span>
+    <input type="range" id="elo" min="100" max="3000" step="50" value="1500">
+  </label>
+  <label>
+    <span class="row"><span>Search depth</span></span>
+    <input type="number" id="depth" min="1" max="30" value="12">
+  </label>
+  <label class="check">
+    <input type="checkbox" id="showArrows">
+    Show recommendation arrow
+  </label>
+  <p id="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
